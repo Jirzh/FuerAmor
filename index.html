@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Amor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+        }
+
+        body {
+            background-color: #ffe6f2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+            border: 5px solid #ff7eb9;
+            position: relative;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffcce6;
+        }
+
+        .amor-name {
+            color: #ff0066;
+            text-decoration: underline;
+            text-shadow: 2px 2px 0 #ffb3d9;
+        }
+
+        .message {
+            background-color: #fff0f7;
+            border: 4px solid #ff7eb9;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.5rem;
+            line-height: 1.5;
+            color: #b3005e;
+            text-align: center;
+        }
+
+        .buttons-container {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            position: relative;
+            min-height: 120px;
+        }
+
+        .valentine-button {
+            padding: 18px 35px;
+            font-size: 1.6rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            min-width: 160px;
+        }
+
+        #yesButton {
+            background-color: #ff4da6;
+            color: white;
+            border: 4px solid #ff0066;
+            z-index: 10;
+        }
+
+        #yesButton:hover {
+            background-color: #ff0066;
+            transform: scale(1.05);
+            box-shadow: 0 10px 18px rgba(255, 0, 102, 0.3);
+        }
+
+        #noButton {
+            background-color: #ffb3d9;
+            color: #99004d;
+            border: 4px solid #ff66b2;
+            position: absolute;
+            z-index: 5;
+        }
+
+        .warning-text {
+            color: #ff0066;
+            font-size: 1rem;
+            margin-top: 10px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #ff66b2;
+            font-size: 1rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4da6;
+            font-size: 1.5rem;
+            animation: float 5s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        .love-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ffebf3;
+            border-radius: 15px;
+            border: 4px solid #ff4da6;
+            color: #b3005e;
+            font-size: 1.4rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+                padding: 15px;
+            }
+            
+            .valentine-button {
+                padding: 15px 25px;
+                font-size: 1.4rem;
+                min-width: 140px;
+            }
+            
+            .container {
+                padding: 20px;
+                border-width: 4px;
+            }
+            
+            .buttons-container {
+                min-height: 130px;
+                margin: 20px 0;
+            }
+            
+            .love-message {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .valentine-button {
+                padding: 12px 20px;
+                font-size: 1.2rem;
+                min-width: 120px;
+            }
+            
+            .buttons-container {
+                gap: 15px;
+                flex-direction: column;
+            }
+            
+            #noButton {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Willst du mein Valentine sein, <span class="amor-name">Amor</span>?</h1>
+        </div>
+        
+        <div class="message">
+            <p>Ich hoffe du hast Zeit am 16. ;)</p>
+        </div>
+        
+        <div class="buttons-container">
+            <button id="yesButton" class="valentine-button">
+                <i class="fas fa-heart"></i> JA! <i class="fas fa-heart"></i>
+            </button>
+            <button id="noButton" class="valentine-button">
+                <i class="fas fa-times-circle"></i> NEIN
+            </button>
+            <p class="warning-text">Versuch erst GARNICHT nein zu drücken!</p>
+        </div>
+        
+        <div id="loveMessage" class="love-message">
+            <p>Ich wusste das du JA sagst ich freue mich auf den tag amor ich liebe dich ❤️</p>
+            <p>(Deine blumen bekommst du natürlich)</p>
+        </div>
+        
+        <div class="footer">
+            <p>Mit liebe gemacht für mein Amor an meiner seite die mich immer liebt und Unterstützt</p>
+            <p>© 2023 - Ein besonderer Valentinstag für Amor</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts in the background
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = window.innerWidth < 768 ? 15 : 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 1.5 + 0.8;
+                const delay = Math.random() * 5;
+                
+                heart.style.left = `${left}%`;
+                heart.style.top = `${top}%`;
+                heart.style.fontSize = `${size}rem`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Make the "No" button move around when hovered or touched
+        const noButton = document.getElementById('noButton');
+        const yesButton = document.getElementById('yesButton');
+        const loveMessage = document.getElementById('loveMessage');
+        const buttonsContainer = document.querySelector('.buttons-container');
+        
+        // Function to move the button to a random position
+        function moveButton() {
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            // Calculate max positions to keep button within container
+            const maxX = containerRect.width - buttonRect.width - 15;
+            const maxY = containerRect.height - buttonRect.height - 15;
+            
+            // Generate random position within container
+            const randomX = Math.max(10, Math.random() * maxX);
+            const randomY = Math.max(10, Math.random() * maxY);
+            
+            // Apply new position
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+        }
+        
+        // Event listeners for the "No" button
+        noButton.addEventListener('mouseover', moveButton);
+        noButton.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+        
+        // Event listener for the "Yes" button
+        yesButton.addEventListener('click', function() {
+            // Show love message
+            loveMessage.style.display = 'block';
+            
+            // Hide the buttons
+            noButton.style.display = 'none';
+            yesButton.style.display = 'none';
+            
+            // Show a special message in the console
+            console.log("%c Amor hat JA gesagt! 💖", "color: #ff0066; font-size: 24px; font-weight: bold;");
+            console.log("%c Sie ist die beste Freundin der Welt! 🌟", "color: #ff4da6; font-size: 18px;");
+        });
+        
+        // Initialize the page
+        window.addEventListener('load', function() {
+            createHearts();
+            
+            // Position the "No" button initially
+            setTimeout(() => {
+                moveButton();
+            }, 100);
+            
+            // Add some random movement to the "No" button every few seconds
+            setInterval(moveButton, 4000);
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            // Update button position on resize
+            moveButton();
+        });
+    </script>
+</body>
+</html>
